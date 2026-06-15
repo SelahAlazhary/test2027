@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selah Elazhary</title>
+
+    <link rel="icon" type="image/png" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdyuIMWOk4qbKO_qCaKOHo859JMs3To_OJjpQ8u5fU0ULewA-AdNp7Izuv9PUOIOTGTUsNM6DTVVbRWKe2OEDTBcHnxOnOrCylsq_V3YhUFPqTkPJ7XOuzWzbCXKW-UnoLEwqsE8XjaHiWPZu2dC_pESia4uQOATzelupKDAUbuO1_jH2003wsgUO0PPiO/s1080/Selah%20Elazhary%20Transperant%20logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-1: #0a1834;
+            --bg-2: #0f254d;
+            --bg-3: #08101f;
+            --accent: #4ea3ff;
+            --accent-soft: #7bc0ff;
+            --gold: #d8b46a;
+            --text: #eaf2ff;
+            --muted: rgba(234, 242, 255, 0.55);
+        }
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+            background: var(--bg-3);
+        }
+
+        #splash-screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            background:
+                radial-gradient(120% 120% at 50% 0%, var(--bg-2) 0%, var(--bg-1) 45%, var(--bg-3) 100%);
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+            overflow: hidden;
+        }
+
+        /* ===== خلفية متحركة ناعمة ===== */
+        .aurora {
+            position: absolute;
+            inset: -20%;
+            background:
+                radial-gradient(closest-side, rgba(78, 163, 255, 0.20), transparent 70%),
+                radial-gradient(closest-side, rgba(216, 180, 106, 0.14), transparent 70%);
+            background-repeat: no-repeat;
+            background-position: 25% 30%, 75% 70%;
+            background-size: 55% 55%, 50% 50%;
+            filter: blur(10px);
+            animation: drift 14s ease-in-out infinite alternate;
+        }
+
+        @keyframes drift {
+            0%   { background-position: 22% 28%, 78% 72%; }
+            100% { background-position: 32% 38%, 68% 60%; }
+        }
+
+        /* شبكة نقاط خفيفة لإحساس فاخر */
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 26px 26px;
+            mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 75%);
+            -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 0%, transparent 75%);
+            opacity: 0.6;
+        }
+
+        /* ===== محتوى المركز ===== */
+        .content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .logo-wrap {
+            position: relative;
+            display: grid;
+            place-items: center;
+            margin-bottom: 34px;
+        }
+
+        /* هالة نابضة خلف الشعار */
+        .logo-glow {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(78,163,255,0.35) 0%, transparent 65%);
+            animation: glowPulse 3.2s ease-in-out infinite;
+            filter: blur(6px);
+        }
+
+        /* حلقات مدارية */
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(123, 192, 255, 0.18);
+        }
+        .ring.r1 { width: 230px; height: 230px; animation: spin 18s linear infinite; }
+        .ring.r2 {
+            width: 290px; height: 290px;
+            border-style: dashed;
+            border-color: rgba(216, 180, 106, 0.22);
+            animation: spinRev 26s linear infinite;
+        }
+        .ring.r1::after {
+            content: '';
+            position: absolute;
+            top: -4px; left: 50%;
+            width: 7px; height: 7px;
+            margin-left: -3.5px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            box-shadow: 0 0 12px var(--accent-soft);
+        }
+
+        #logo {
+            position: relative;
+            width: 180px;
+            height: auto;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.45));
+            animation: floatLogo 4.5s ease-in-out infinite, fadeUp 1s ease both;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--text);
+            opacity: 0;
+            animation: fadeUp 0.9s ease 0.3s both;
+        }
+        .brand-title .accent { color: var(--accent-soft); }
+
+        .brand-sub {
+            margin: 10px 0 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeUp 0.9s ease 0.55s both;
+        }
+
+        /* خط ذهبي فاصل */
+        .divider {
+            width: 0;
+            height: 2px;
+            margin: 22px auto 30px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            animation: growLine 1s ease 0.8s forwards;
+        }
+
+        /* ===== شريط التحميل الاحترافي ===== */
+        .progress {
+            position: relative;
+            width: 240px;
+            height: 4px;
+            border-radius: 99px;
+            background: rgba(255,255,255,0.10);
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 0.9s both;
+        }
+        .progress-bar {
+            position: absolute;
+            inset: 0;
+            width: 0%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-soft), var(--gold));
+            box-shadow: 0 0 14px rgba(78,163,255,0.6);
+            transition: width 0.2s ease;
+        }
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 1.4s ease-in-out infinite;
+        }
+
+        .loading-text {
+            margin-top: 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            letter-spacing: 2px;
+            opacity: 0;
+            animation: fadeUp 0.8s ease 1s both;
+        }
+        .loading-text .pct { color: var(--accent-soft); font-weight: 700; }
+
+        /* توقيع سفلي */
+        .footer {
+            position: absolute;
+            bottom: 26px;
+            left: 0; right: 0;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: rgba(234,242,255,0.35);
+            z-index: 2;
+            opacity: 0;
+            animation: fadeUp 1s ease 1.2s both;
+        }
+
+        /* ===== Keyframes ===== */
+        @keyframes glowPulse {
+            0%, 100% { transform: scale(0.92); opacity: 0.55; }
+            50%      { transform: scale(1.08); opacity: 1; }
+        }
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-10px); }
+        }
+        @keyframes spin    { to { transform: rotate(360deg); } }
+        @keyframes spinRev { to { transform: rotate(-360deg); } }
+        @keyframes shimmer { to { transform: translateX(100%); } }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes growLine { to { width: 120px; } }
+
+        @media (max-width: 480px) {
+            #logo { width: 140px; }
+            .logo-glow { width: 240px; height: 240px; }
+            .ring.r1 { width: 180px; height: 180px; }
+            .ring.r2 { width: 230px; height: 230px; }
+            .brand-title { font-size: 24px; }
+            .progress { width: 200px; }
+        }
+
+        /* احترام تفضيلات تقليل الحركة */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="aurora"></div>
+        <div class="grid-overlay"></div>
+
+        <div class="content">
+            <div class="logo-wrap">
+                <div class="logo-glow"></div>
+                <div class="ring r2"></div>
+                <div class="ring r1"></div>
+                <img id="logo"
+                     src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdyuIMWOk4qbKO_qCaKOHo859JMs3To_OJjpQ8u5fU0ULewA-AdNp7Izuv9PUOIOTGTUsNM6DTVVbRWKe2OEDTBcHnxOnOrCylsq_V3YhUFPqTkPJ7XOuzWzbCXKW-UnoLEwqsE8XjaHiWPZu2dC_pESia4uQOATzelupKDAUbuO1_jH2003wsgUO0PPiO/s1080/Selah%20Elazhary%20Transperant%20logo.png"
+                     alt="Selah Elazhary">
+            </div>
+
+            <h1 class="brand-title">سلاح <span class="accent">الأزهري</span></h1>
+            <p class="brand-sub">منصتك التعليمية المتكاملة</p>
+
+            <div class="divider"></div>
+
+            <div class="progress"><div class="progress-bar" id="bar"></div></div>
+            <div class="loading-text">جارٍ التحميل <span class="pct" id="pct">0%</span></div>
+        </div>
+
+        <div class="footer">© Selah Elazhary — جميع الحقوق محفوظة</div>
+    </div>
+
+    <script>
+        (function () {
+            var bar  = document.getElementById('bar');
+            var pct  = document.getElementById('pct');
+            var splash = document.getElementById('splash-screen');
+            var progress = 0;
+            var DURATION = 3000;          // مدة التحميل الإجمالية
+            var start = null;
+
+            function step(ts) {
+                if (!start) start = ts;
+                var elapsed = ts - start;
+                // منحنى ease-out لإحساس طبيعي
+                progress = Math.min(100, Math.round((1 - Math.pow(1 - elapsed / DURATION, 3)) * 100));
+                bar.style.width = progress + '%';
+                pct.textContent = progress + '%';
+
+                if (elapsed < DURATION) {
+                    requestAnimationFrame(step);
+                } else {
+                    finish();
+                }
+            }
+
+            function finish() {
+                splash.style.opacity = '0';
+                splash.style.visibility = 'hidden';
+                setTimeout(function () {
+                    window.location.href = "home.html";
+                }, 900);
+            }
+
+            window.addEventListener('load', function () {
+                requestAnimationFrame(step);
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="google-site-verification" content="KqqdIympwVXQrMt044Hy3pjdcyZ9lBtVscb__CPK9go" />
+    <title>إختبارات سلاح الأزهري - نظام الاختبارات الإلكترونية</title>
+    <meta name="description" content="نظام متكامل للاختبارات الإلكترونية لطلبة الأزهر الشريف">
+    <meta name="theme-color" content="#4361ee">
+    <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdyuIMWOk4qbKO_qCaKOHo859JMs3To_OJjpQ8u5fU0ULewA-AdNp7Izuv9PUOIOTGTUsNM6DTVVbRWKe2OEDTBcHnxOnOrCylsq_V3YhUFPqTkPJ7XOuzWzbCXKW-UnoLEwqsE8XjaHiWPZu2dC_pESia4uQOATzelupKDAUbuO1_jH2003wsgUO0PPiO/s1080/Selah%20Elazhary%20Transperant%20logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-orbs" aria-hidden="true">
+        <span class="bg-orb o1"></span>
+        <span class="bg-orb o2"></span>
+        <span class="bg-orb o3"></span>
+    </div>
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <div class="logo-container" id="logo-container">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdyuIMWOk4qbKO_qCaKOHo859JMs3To_OJjpQ8u5fU0ULewA-AdNp7Izuv9PUOIOTGTUsNM6DTVVbRWKe2OEDTBcHnxOnOrCylsq_V3YhUFPqTkPJ7XOuzWzbCXKW-UnoLEwqsE8XjaHiWPZu2dC_pESia4uQOATzelupKDAUbuO1_jH2003wsgUO0PPiO/s1080/Selah%20Elazhary%20Transperant%20logo.png" alt="Logo" class="logo-img">
+
+                </div>
+            </div>
+
+            <div class="header-right">
+                <div class="header-social-icons">
+                    <a href="https://whatsapp.com/channel/0029Vb6rrG2LdQehV1jBg22A" target="_blank" class="header-social-icon whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/share/1EvrxveXPn/" target="_blank" class="header-social-icon facebook" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    <a href="https://youtube.com/@selahalazhary?si=XU1yeb9L40NZr9p8" target="_blank" class="header-social-icon youtube" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="https://t.me/alazher2026" target="_blank" class="header-social-icon telegram" title="Telegram"><i class="fab fa-telegram"></i></a>
+                </div>
+                <button class="theme-toggle" id="theme-toggle"><i class="fas fa-moon"></i></button>
+            </div>
+        </header>
+
+        <div id="ad-container" class="ad-container" style="display: none;">
+            <button class="ad-close" id="ad-close"><i class="fas fa-times"></i></button>
+            <h3 id="ad-title">إعلان</h3>
+            <p id="ad-description"></p>
+            <button class="btn btn-primary" id="ad-action"><i class="fas fa-external-link-alt"></i> اضغط هنا</button>
+        </div>
+
+        <div id="year-selection-container" class="year-selection">
+            <div class="year-card" data-year="prep1"><i class="fas fa-child"></i><h3>الصف الأول الإعدادي</h3><p>إختبارات خاصة بالصف الأول الإعدادي الأزهري</p></div>
+            <div class="year-card" data-year="prep2"><i class="fas fa-user-graduate"></i><h3>الصف الثاني الإعدادي</h3><p>إختبارات خاصة بالصف الثاني الإعدادي الأزهري</p></div>
+            <div class="year-card" data-year="prep3"><i class="fas fa-graduation-cap"></i><h3>الصف الثالث الإعدادي</h3><p>إختبارات خاصة بالصف الثالث الإعدادي الأزهري</p></div>
+        </div>
+
+        <div id="section-selection-container" class="card" style="display: none;">
+            <h2 class="text-center mb-3">اختر القسم</h2>
+            <div class="section-grid" id="section-container"></div>
+        </div>
+
+        <div id="subject-selection-container" class="card" style="display: none;">
+            <div class="subject-selection-header">
+                <img id="subject-selection-logo" class="subject-selection-logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdyuIMWOk4qbKO_qCaKOHo859JMs3To_OJjpQ8u5fU0ULewA-AdNp7Izuv9PUOIOTGTUsNM6DTVVbRWKe2OEDTBcHnxOnOrCylsq_V3YhUFPqTkPJ7XOuzWzbCXKW-UnoLEwqsE8XjaHiWPZu2dC_pESia4uQOATzelupKDAUbuO1_jH2003wsgUO0PPiO/s1080/Selah%20Elazhary%20Transperant%20logo.png" alt="Logo">
+                <h2 id="subject-selection-title" class="text-center mb-2">اختر المادة الدراسية</h2>
+                <p id="subject-selection-year" class="subject-selection-year">اسم الفصل الدراسي</p>
+            </div>
+            <div class="subjects-grid" id="subject-container"></div>
+        </div>
+
+        <div id="lesson-selection-container" class="card" style="display: none;">
+            <h2 class="text-center mb-3">اختر الدرس</h2>
+            <div class="lessons-list" id="lesson-container"></div>
+        </div>
+
+        <div id="sublesson-selection-container" class="card" style="display: none;">
+            <h2 class="text-center mb-3">اختر القسم الفرعي</h2>
+            <div class="sublesson-grid" id="sublesson-container"></div>
+        </div>
+
+        <div class="quiz-container" id="quiz-container" style="display: none;">
+            <div class="loading-overlay" id="quiz-loading">
+                <img class="splash-logo" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhdyuIMWOk4qbKO_qCaKOHo859JMs3To_OJjpQ8u5fU0ULewA-AdNp7Izuv9PUOIOTGTUsNM6DTVVbRWKe2OEDTBcHnxOnOrCylsq_V3YhUFPqTkPJ7XOuzWzbCXKW-UnoLEwqsE8XjaHiWPZu2dC_pESia4uQOATzelupKDAUbuO1_jH2003wsgUO0PPiO/s1080/Selah%20Elazhary%20Transperant%20logo.png" alt="Logo">
+                <div class="loading-text">جاري تحميل الإختبارات</div>
+                <div class="loading-subtext">نظام إختبارات سلاح الأزهري</div>
+                <div class="loader-dots">
+                    <span class="loader-dot"></span>
+                    <span class="loader-dot"></span>
+                    <span class="loader-dot"></span>
+                </div>
+            </div>
+            <div class="quiz-header">
+                <h2 id="quiz-title">اختبار سلاح الأزهري</h2>
+                <div class="question-counter" id="question-counter">
+                    <i class="fas fa-question-circle"></i>
+                    <span id="current-q-num">1</span>
+                    <span>/</span>
+                    <span id="total-q-num">0</span>
+                </div>
+            </div>
+            <div id="question-container"></div>
+            <div class="quiz-navigation">
+                <button class="nav-btn prev" id="prev-btn" disabled><i class="fas fa-arrow-right"></i> السابق</button>
+                <button class="nav-btn next" id="next-btn">التالي <i class="fas fa-arrow-left"></i></button>
+                <button class="nav-btn submit" id="submit-btn" style="display: none;"><i class="fas fa-check-circle"></i> إنهاء</button>
+            </div>
+        </div>
+
+        <div class="results-container" id="results-container">
+            <div class="social-icons">
+                <a href="https://whatsapp.com/channel/0029Vb6rrG2LdQehV1jBg22A" target="_blank" class="icon whatsapp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.facebook.com/share/1EvrxveXPn/" target="_blank" class="icon facebook" title="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://youtube.com/@selahalazhary?si=XU1yeb9L40NZr9p8" target="_blank" class="icon youtube" title="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://t.me/alazher2026" target="_blank" class="icon telegram" title="Telegram"><i class="fab fa-telegram"></i></a>
+            </div>
+            <h2>نتيجة الاختبار</h2>
+            <div class="stats-grid">
+                <div class="stat-box"><div class="stat-value" id="score-value">0</div><div class="stat-label">الدرجة</div></div>
+                <div class="stat-box"><div class="stat-value" id="percentage">0%</div><div class="stat-label">النسبة</div></div>
+                <div class="stat-box"><div class="stat-value" id="time-taken">00:00</div><div class="stat-label">الوقت</div></div>
+            </div>
+            <div class="feedback-box" id="feedback"></div>
+            <button class="restart-btn" id="restart-btn"><i class="fas fa-redo"></i> إعادة الاختبار</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <!-- منطق التطبيق -->
+    <script src="script.js"></script>
+</body>
+</html>
